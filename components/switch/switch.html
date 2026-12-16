@@ -1,0 +1,32 @@
+<fieldset class="ui-switch-list">
+  <legend>Notifications</legend>
+
+  <div class="ui-switch-row">
+    <label class="ui-switch-row__text" for="ui-switch-email">
+      Email summaries
+      <span id="ui-switch-email-hint">A short digest every Monday morning.</span>
+    </label>
+    <input class="ui-switch" id="ui-switch-email" type="checkbox" role="switch" checked aria-describedby="ui-switch-email-hint">
+  </div>
+
+  <div class="ui-switch-row">
+    <label class="ui-switch-row__text" for="ui-switch-sms">
+      SMS alerts
+      <span id="ui-switch-sms-hint">Only for payments and sign-ins.</span>
+    </label>
+    <input class="ui-switch" id="ui-switch-sms" type="checkbox" role="switch" aria-describedby="ui-switch-sms-hint">
+  </div>
+
+  <div class="ui-switch-row">
+    <label class="ui-switch-row__text" for="ui-switch-beta">
+      Beta features
+      <span id="ui-switch-beta-hint">Managed by your workspace admin.</span>
+    </label>
+    <input class="ui-switch" id="ui-switch-beta" type="checkbox" role="switch" disabled aria-describedby="ui-switch-beta-hint">
+  </div>
+</fieldset>
+
+<div class="ui-switch-inline">
+  <input class="ui-switch ui-switch--sm" id="ui-switch-compact" type="checkbox" role="switch" checked>
+  <label for="ui-switch-compact">Compact view</label>
+</div>

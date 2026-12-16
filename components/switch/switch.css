@@ -1,0 +1,136 @@
+/* Switch
+ * A real checkbox with role="switch": screen readers announce "on/off",
+ * Space toggles it and it submits with forms. Size: --sm.
+ * The ✓ and ✕ marks inside the thumb mean the state never relies on colour alone.
+ */
+.ui-switch-list {
+  display: grid;
+  gap: 0;
+  max-width: 32rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  font-family: var(--ui-font);
+}
+
+.ui-switch-list legend {
+  float: left;
+  width: 100%;
+  padding: var(--ui-space-4) var(--ui-space-5) var(--ui-space-2);
+  color: var(--ui-text);
+  font-size: var(--ui-text-md);
+  font-weight: 700;
+}
+
+.ui-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-3) var(--ui-space-5);
+  border-top: 1px solid var(--ui-border);
+}
+
+.ui-switch-row__text {
+  display: grid;
+  color: var(--ui-text);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-switch-row__text span {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+  font-weight: 400;
+}
+
+.ui-switch {
+  --_w: 2.75rem;
+  --_h: 1.6rem;
+  --_pad: 3px;
+  --_thumb: calc(var(--_h) - var(--_pad) * 2);
+  position: relative;
+  flex: none;
+  width: var(--_w);
+  height: var(--_h);
+  margin: 0;
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-border-strong);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-switch::before {
+  content: "\2715" / "";
+  position: absolute;
+  top: var(--_pad);
+  left: var(--_pad);
+  display: grid;
+  place-items: center;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: 50%;
+  background: #fff;
+  color: #6b7280;
+  font: 700 calc(var(--_thumb) * 0.5) / 1 var(--ui-font);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform var(--ui-duration) var(--ui-ease);
+}
+
+.ui-switch:checked {
+  background: var(--ui-accent);
+}
+
+.ui-switch:checked::before {
+  content: "\2713" / "";
+  color: #4f46e5;
+  transform: translateX(calc(var(--_w) - var(--_thumb) - var(--_pad) * 2));
+}
+
+.ui-switch:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ui-switch:disabled + label,
+.ui-switch-row:has(.ui-switch:disabled) .ui-switch-row__text {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.ui-switch--sm {
+  --_w: 2.25rem;
+  --_h: 1.3rem;
+}
+
+.ui-switch-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  margin-top: var(--ui-space-5);
+  color: var(--ui-text);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+}
+
+.ui-switch-inline label {
+  cursor: pointer;
+}
+
+@media (forced-colors: active) {
+  .ui-switch {
+    border: 1px solid CanvasText;
+  }
+
+  .ui-switch:checked {
+    background: Highlight;
+  }
+}
