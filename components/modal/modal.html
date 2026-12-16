@@ -1,0 +1,36 @@
+<button type="button" class="ui-modal-open" data-ui-modal-open="ui-modal-invite">
+  Invite teammates
+</button>
+
+<dialog class="ui-modal" id="ui-modal-invite" aria-labelledby="ui-modal-invite-title" aria-describedby="ui-modal-invite-desc">
+  <form class="ui-modal__panel" method="dialog">
+    <header class="ui-modal__header">
+      <span class="ui-modal__badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="4" /><path d="M2 21c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M19 8v6m-3-3h6" /></svg>
+      </span>
+      <div>
+        <h3 class="ui-modal__title" id="ui-modal-invite-title">Invite teammates</h3>
+        <p class="ui-modal__desc" id="ui-modal-invite-desc">They will get an email with a link to join the workspace.</p>
+      </div>
+      <button type="submit" class="ui-modal__close" value="cancel" formnovalidate aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+    </header>
+
+    <div class="ui-modal__body">
+      <label class="ui-modal__label" for="ui-modal-invite-email">Email addresses</label>
+      <input class="ui-modal__input" id="ui-modal-invite-email" name="emails" type="text" placeholder="sara@company.pk, ali@company.pk" autocomplete="off" required>
+      <label class="ui-modal__label" for="ui-modal-invite-role">Role</label>
+      <select class="ui-modal__input" id="ui-modal-invite-role" name="role">
+        <option>Member</option>
+        <option>Admin</option>
+        <option>Viewer</option>
+      </select>
+    </div>
+
+    <footer class="ui-modal__footer">
+      <button type="submit" class="ui-modal__btn" value="cancel" formnovalidate>Cancel</button>
+      <button type="submit" class="ui-modal__btn ui-modal__btn--primary" value="send">Send invites</button>
+    </footer>
+  </form>
+</dialog>
