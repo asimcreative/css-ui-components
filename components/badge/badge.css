@@ -1,0 +1,138 @@
+/* Badges
+ * Colours: --accent, --success, --warning, --danger, --info (soft by default)
+ * Styles: --solid, --outline, --dot (status dot), --square
+ * Counter: .ui-badge-count inside .ui-badge-anchor. Put the number in the
+ * anchor's aria-label too, because the count itself is hidden from screen readers.
+ */
+.ui-badge-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+.ui-badge-demo + .ui-badge-demo {
+  margin-top: var(--ui-space-4);
+}
+
+.ui-badge {
+  --_tone: var(--ui-text-muted);
+  --_soft: var(--ui-surface-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.2em 0.65em;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-full);
+  background: var(--_soft);
+  color: var(--_tone);
+  font: 600 var(--ui-text-xs) / 1.4 var(--ui-font);
+  white-space: nowrap;
+}
+
+.ui-badge--accent {
+  --_tone: var(--ui-accent);
+  --_soft: var(--ui-accent-soft);
+}
+
+.ui-badge--success {
+  --_tone: var(--ui-success);
+  --_soft: var(--ui-success-soft);
+}
+
+.ui-badge--warning {
+  --_tone: var(--ui-warning);
+  --_soft: var(--ui-warning-soft);
+}
+
+.ui-badge--danger {
+  --_tone: var(--ui-danger);
+  --_soft: var(--ui-danger-soft);
+}
+
+.ui-badge--info {
+  --_tone: var(--ui-info);
+  --_soft: var(--ui-info-soft);
+}
+
+.ui-badge--solid {
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.ui-badge--outline {
+  border-color: var(--ui-border-strong);
+  background: transparent;
+  color: var(--ui-text);
+}
+
+.ui-badge--square {
+  border-radius: var(--ui-radius-sm);
+  font-family: var(--ui-font-mono);
+}
+
+.ui-badge--dot::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Count on an icon button */
+.ui-badge-anchor {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+  transition: background-color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-badge-anchor:hover {
+  background: var(--ui-surface-2);
+}
+
+.ui-badge-anchor:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-badge-anchor svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-badge-count {
+  position: absolute;
+  top: -0.45rem;
+  right: -0.45rem;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  padding: 0 0.35rem;
+  border: 2px solid var(--ui-surface);
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-danger);
+  color: var(--ui-on-status);
+  font: 700 0.6875rem / 1.1rem var(--ui-font);
+  text-align: center;
+}
+
+.ui-badge-count--dot {
+  top: 0.35rem;
+  right: 0.35rem;
+  min-width: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  padding: 0;
+}
