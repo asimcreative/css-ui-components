@@ -1,0 +1,112 @@
+/* Floating labels
+ * The <label> follows the control in the markup so CSS can react to it:
+ * :focus and :not(:placeholder-shown) lift the label. Selects always float.
+ * The label stays a real, visible label, so nothing is lost for assistive tech.
+ */
+.ui-float-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--ui-space-4) var(--ui-space-5);
+  max-width: 44rem;
+}
+
+.ui-float {
+  position: relative;
+  font-family: var(--ui-font);
+}
+
+.ui-float--full {
+  grid-column: 1 / -1;
+}
+
+.ui-float__control {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 1.45rem var(--ui-space-3) 0.45rem;
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: 400 var(--ui-text-md) / 1.4 var(--ui-font);
+  transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);
+}
+
+textarea.ui-float__control {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+select.ui-float__control {
+  padding-right: 2.5rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ui-text-muted) 50%),
+    linear-gradient(135deg, var(--ui-text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.15rem) 50%, calc(100% - 0.8rem) 50%;
+  background-size: 0.36rem 0.36rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.ui-float__control:hover {
+  border-color: var(--ui-text-muted);
+}
+
+.ui-float__control:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 28%, transparent);
+}
+
+.ui-float__label {
+  position: absolute;
+  top: 1.1rem;
+  left: calc(var(--ui-space-3) + 1px);
+  max-width: calc(100% - 2rem);
+  overflow: hidden;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-md);
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform-origin: left top;
+  pointer-events: none;
+  transition: transform var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-float__control:focus + .ui-float__label,
+.ui-float__control:not(:placeholder-shown) + .ui-float__label,
+select.ui-float__control + .ui-float__label {
+  transform: translateY(-0.6rem) scale(0.78);
+  font-weight: 600;
+}
+
+.ui-float__control:focus + .ui-float__label {
+  color: var(--ui-accent);
+}
+
+.ui-float__hint {
+  margin: var(--ui-space-1) 0 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-float-submit {
+  justify-self: start;
+  min-height: 3rem;
+  padding: 0 var(--ui-space-5);
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+  cursor: pointer;
+}
+
+.ui-float-submit:hover {
+  background: var(--ui-accent-hover);
+}
+
+.ui-float-submit:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}

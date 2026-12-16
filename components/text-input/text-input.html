@@ -1,0 +1,56 @@
+<form class="ui-form" action="#" novalidate>
+  <div class="ui-field">
+    <label class="ui-field__label" for="ui-input-name">Full name</label>
+    <input class="ui-input" id="ui-input-name" name="name" type="text" autocomplete="name" placeholder="Ayesha Khan">
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="ui-input-email">Work email <span class="ui-field__req" aria-hidden="true">*</span></label>
+    <div class="ui-input-group">
+      <svg class="ui-input-group__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></svg>
+      <input class="ui-input" id="ui-input-email" name="email" type="email" autocomplete="email" value="ayesha@" required aria-invalid="true" aria-describedby="ui-input-email-error">
+    </div>
+    <p class="ui-field__error" id="ui-input-email-error">Enter a full email address, like name@company.pk</p>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="ui-input-phone">Mobile number</label>
+    <div class="ui-input-group">
+      <span class="ui-input-group__addon">+92</span>
+      <input class="ui-input" id="ui-input-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="300 1234567" aria-describedby="ui-input-phone-hint">
+    </div>
+    <p class="ui-field__hint" id="ui-input-phone-hint">We only text you about deliveries.</p>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="ui-input-city">City</label>
+    <select class="ui-input ui-select" id="ui-input-city" name="city">
+      <option>Karachi</option>
+      <option>Lahore</option>
+      <option>Islamabad</option>
+      <option>Peshawar</option>
+      <option>Quetta</option>
+    </select>
+  </div>
+
+  <div class="ui-field ui-field--full">
+    <label class="ui-field__label" for="ui-input-notes">Delivery notes</label>
+    <textarea class="ui-input ui-textarea" id="ui-input-notes" name="notes" rows="3" maxlength="200" aria-describedby="ui-input-notes-hint" placeholder="Gate code, landmark or a time that suits you"></textarea>
+    <p class="ui-field__hint" id="ui-input-notes-hint">Up to 200 characters.</p>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="ui-input-ref">Reference (read only)</label>
+    <input class="ui-input" id="ui-input-ref" name="ref" type="text" value="ORD-2026-0412" readonly>
+  </div>
+
+  <div class="ui-field">
+    <label class="ui-field__label" for="ui-input-coupon">Coupon code</label>
+    <input class="ui-input" id="ui-input-coupon" name="coupon" type="text" value="Not available" disabled>
+  </div>
+
+  <div class="ui-form__actions">
+    <button class="ui-form__submit" type="submit">Save address</button>
+    <button class="ui-form__reset" type="reset">Reset</button>
+  </div>
+</form>

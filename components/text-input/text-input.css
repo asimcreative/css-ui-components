@@ -1,0 +1,207 @@
+/* Text inputs
+ * Every control has a visible <label>. Hints and errors are linked with
+ * aria-describedby; set aria-invalid="true" to show the error style.
+ * .ui-input works on input, select (.ui-select) and textarea (.ui-textarea).
+ */
+.ui-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--ui-space-4) var(--ui-space-5);
+  max-width: 44rem;
+}
+
+.ui-field {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-space-1);
+  font-family: var(--ui-font);
+}
+
+.ui-field--full {
+  grid-column: 1 / -1;
+}
+
+.ui-field__label {
+  color: var(--ui-text);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+}
+
+.ui-field__req {
+  color: var(--ui-danger);
+}
+
+.ui-field__hint,
+.ui-field__error {
+  margin: 0;
+  font-size: var(--ui-text-xs);
+  line-height: 1.5;
+}
+
+.ui-field__hint {
+  color: var(--ui-text-muted);
+}
+
+.ui-field__error {
+  display: flex;
+  gap: var(--ui-space-1);
+  color: var(--ui-danger);
+  font-weight: 600;
+}
+
+.ui-field__error::before {
+  content: "!" / "";
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--ui-danger);
+  color: var(--ui-on-status);
+  font-size: 0.625rem;
+  font-weight: 800;
+}
+
+.ui-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--ui-space-3);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: 400 var(--ui-text-md) / 1.4 var(--ui-font);
+  transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease);
+}
+
+.ui-input::placeholder {
+  color: color-mix(in srgb, var(--ui-text-muted) 85%, transparent);
+}
+
+.ui-input:hover {
+  border-color: var(--ui-text-muted);
+}
+
+.ui-input:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-accent) 28%, transparent);
+}
+
+.ui-input[aria-invalid="true"] {
+  border-color: var(--ui-danger);
+}
+
+.ui-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ui-danger) 25%, transparent);
+}
+
+.ui-input:read-only:not(select) {
+  background: var(--ui-surface-2);
+  font-family: var(--ui-font-mono);
+  font-size: var(--ui-text-sm);
+}
+
+.ui-input:disabled {
+  background: var(--ui-surface-2);
+  color: var(--ui-text-muted);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ui-textarea {
+  min-height: 6rem;
+  padding-block: var(--ui-space-2);
+  resize: vertical;
+}
+
+.ui-select {
+  padding-right: 2.5rem;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ui-text-muted) 50%),
+    linear-gradient(135deg, var(--ui-text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.15rem) 50%, calc(100% - 0.8rem) 50%;
+  background-size: 0.36rem 0.36rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/* Icon or text add-on */
+.ui-input-group {
+  position: relative;
+  display: flex;
+}
+
+.ui-input-group__icon {
+  position: absolute;
+  top: 50%;
+  left: var(--ui-space-3);
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: var(--ui-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ui-input-group__icon + .ui-input {
+  padding-left: 2.5rem;
+}
+
+.ui-input-group__addon {
+  display: grid;
+  place-items: center;
+  padding: 0 var(--ui-space-3);
+  border: 1px solid var(--ui-border-strong);
+  border-right: 0;
+  border-radius: var(--ui-radius) 0 0 var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-text-muted);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+}
+
+.ui-input-group__addon + .ui-input {
+  border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+}
+
+.ui-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  grid-column: 1 / -1;
+}
+
+.ui-form__submit,
+.ui-form__reset {
+  min-height: 2.75rem;
+  padding: 0 var(--ui-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+  cursor: pointer;
+}
+
+.ui-form__submit {
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.ui-form__submit:hover {
+  background: var(--ui-accent-hover);
+}
+
+.ui-form__reset {
+  border-color: var(--ui-border-strong);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.ui-form__submit:focus-visible,
+.ui-form__reset:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}

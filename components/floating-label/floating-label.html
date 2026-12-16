@@ -1,0 +1,34 @@
+<form class="ui-float-form" action="#">
+  <!-- The placeholder must be a single space: :placeholder-shown tells CSS the field is empty. -->
+  <div class="ui-float">
+    <input class="ui-float__control" id="ui-float-name" name="name" type="text" placeholder=" " autocomplete="name">
+    <label class="ui-float__label" for="ui-float-name">Full name</label>
+  </div>
+
+  <div class="ui-float">
+    <input class="ui-float__control" id="ui-float-email" name="email" type="email" placeholder=" " autocomplete="email" value="sana@studio.pk">
+    <label class="ui-float__label" for="ui-float-email">Email address</label>
+  </div>
+
+  <div class="ui-float">
+    <input class="ui-float__control" id="ui-float-password" name="password" type="password" placeholder=" " autocomplete="new-password" minlength="8" aria-describedby="ui-float-password-hint">
+    <label class="ui-float__label" for="ui-float-password">Password</label>
+    <p class="ui-float__hint" id="ui-float-password-hint">At least 8 characters.</p>
+  </div>
+
+  <div class="ui-float">
+    <select class="ui-float__control" id="ui-float-plan" name="plan">
+      <option>Starter</option>
+      <option selected>Business</option>
+      <option>Enterprise</option>
+    </select>
+    <label class="ui-float__label" for="ui-float-plan">Plan</label>
+  </div>
+
+  <div class="ui-float ui-float--full">
+    <textarea class="ui-float__control" id="ui-float-message" name="message" placeholder=" " rows="3"></textarea>
+    <label class="ui-float__label" for="ui-float-message">How can we help?</label>
+  </div>
+
+  <button class="ui-float-submit" type="submit">Send message</button>
+</form>
