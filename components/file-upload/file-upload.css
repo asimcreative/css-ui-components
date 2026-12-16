@@ -1,0 +1,132 @@
+/* File upload
+ * The real <input type="file"> stays in the page (visually hidden, still
+ * focusable), and the large label is the click and drop target.
+ * file-upload.js adds the drag highlight and lists the chosen files.
+ */
+.ui-upload {
+  position: relative;
+  max-width: 34rem;
+  font-family: var(--ui-font);
+}
+
+.ui-upload__zone {
+  display: grid;
+  justify-items: center;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-6) var(--ui-space-5);
+  border: 2px dashed var(--ui-border-strong);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--ui-duration) var(--ui-ease), background-color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-upload__zone:hover,
+.ui-upload.is-dragging .ui-upload__zone {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+/* Focus lands on the hidden input; show the ring on the zone instead. */
+.ui-upload__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ui-upload__input:focus-visible + .ui-upload__zone {
+  border-style: solid;
+  border-color: var(--ui-accent);
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-upload__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--ui-space-1);
+  border-radius: 50%;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  transition: transform var(--ui-duration) var(--ui-ease);
+}
+
+.ui-upload.is-dragging .ui-upload__icon {
+  transform: translateY(-4px) scale(1.06);
+}
+
+.ui-upload__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-upload__title {
+  font-size: var(--ui-text-sm);
+}
+
+.ui-upload__title strong {
+  color: var(--ui-accent);
+}
+
+.ui-upload__hint {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-upload__list {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: var(--ui-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-upload__list:empty {
+  display: none;
+}
+
+.ui-upload__file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: var(--ui-text-sm);
+}
+
+.ui-upload__file span:first-child {
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-upload__file span:last-child {
+  flex: none;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-upload__file--error {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-soft);
+}
+
+.ui-upload__file--error span:last-child {
+  color: var(--ui-danger);
+  font-weight: 600;
+}

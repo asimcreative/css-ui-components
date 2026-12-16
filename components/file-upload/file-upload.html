@@ -1,0 +1,12 @@
+<div class="ui-upload" data-ui-upload>
+  <!-- The input comes first so CSS can draw its focus ring on the drop zone. -->
+  <input class="ui-upload__input" id="ui-upload-input" type="file" name="files" multiple accept=".png,.jpg,.jpeg,.pdf" aria-describedby="ui-upload-hint">
+  <label class="ui-upload__zone" for="ui-upload-input">
+    <span class="ui-upload__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M7 18a5 5 0 0 1-.9-9.9A6 6 0 0 1 17.8 7 4.5 4.5 0 0 1 17.5 16" /><path d="m9 13 3-3 3 3m-3-3v10" /></svg>
+    </span>
+    <span class="ui-upload__title"><strong>Click to upload</strong> or drag and drop</span>
+    <span class="ui-upload__hint" id="ui-upload-hint">PNG, JPG or PDF, up to 10 MB each</span>
+  </label>
+  <ul class="ui-upload__list" aria-live="polite" data-ui-upload-list></ul>
+</div>
