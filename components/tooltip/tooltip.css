@@ -1,0 +1,140 @@
+/* Tooltip
+ * Shows on hover and on keyboard focus. The bubble is linked to its trigger
+ * with aria-describedby, so screen readers read it after the button name.
+ * tooltip.js adds Escape to dismiss (WCAG 1.4.13). Placement: default top, --bottom.
+ * Only put short, non-essential text in a tooltip; never links or buttons.
+ */
+.ui-tooltip-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-5);
+  padding-block: var(--ui-space-6);
+}
+
+.ui-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.ui-tooltip__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--ui-space-4);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+  cursor: pointer;
+}
+
+.ui-tooltip__trigger--icon {
+  width: 2.5rem;
+  padding: 0;
+  justify-content: center;
+}
+
+.ui-tooltip__trigger svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-tooltip__term {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: help;
+}
+
+.ui-tooltip__trigger:focus-visible,
+.ui-tooltip__term:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 16rem;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-text);
+  color: var(--ui-surface);
+  font: 500 var(--ui-text-xs) / 1.45 var(--ui-font);
+  text-align: center;
+  box-shadow: var(--ui-shadow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--ui-duration) var(--ui-ease),
+    transform var(--ui-duration) var(--ui-ease),
+    visibility var(--ui-duration);
+}
+
+.ui-tooltip__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--ui-text);
+  transform: translateX(-50%);
+}
+
+.ui-tooltip--bottom .ui-tooltip__bubble {
+  top: calc(100% + 10px);
+  bottom: auto;
+  transform: translate(-50%, -4px);
+}
+
+.ui-tooltip--bottom .ui-tooltip__bubble::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--ui-text);
+}
+
+.ui-tooltip:hover .ui-tooltip__bubble,
+.ui-tooltip:focus-within .ui-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Set by tooltip.js when Escape is pressed; cleared on blur or mouse leave. */
+.ui-tooltip.is-dismissed .ui-tooltip__bubble {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.ui-tooltip-text {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font: var(--ui-text-sm) / 1.6 var(--ui-font);
+}
+
+.ui-tooltip-text .ui-tooltip {
+  color: var(--ui-text);
+}
+
+@media (forced-colors: active) {
+  .ui-tooltip__bubble {
+    border: 1px solid CanvasText;
+  }
+}

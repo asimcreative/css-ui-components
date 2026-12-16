@@ -1,0 +1,25 @@
+<div class="ui-tooltip-demo">
+  <span class="ui-tooltip">
+    <button type="button" class="ui-tooltip__trigger" aria-describedby="ui-tooltip-copy">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+      Copy link
+    </button>
+    <span class="ui-tooltip__bubble" role="tooltip" id="ui-tooltip-copy">Copies the share link to your clipboard</span>
+  </span>
+
+  <span class="ui-tooltip ui-tooltip--bottom">
+    <button type="button" class="ui-tooltip__trigger ui-tooltip__trigger--icon" aria-label="Help" aria-describedby="ui-tooltip-help">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 4h.01" /></svg>
+    </button>
+    <span class="ui-tooltip__bubble" role="tooltip" id="ui-tooltip-help">Press ? anywhere to see keyboard shortcuts</span>
+  </span>
+
+  <p class="ui-tooltip-text">
+    Prices include
+    <span class="ui-tooltip">
+      <button type="button" class="ui-tooltip__term" aria-describedby="ui-tooltip-gst">GST</button>
+      <span class="ui-tooltip__bubble" role="tooltip" id="ui-tooltip-gst">General Sales Tax, charged at 18%</span>
+    </span>
+    and free delivery.
+  </p>
+</div>

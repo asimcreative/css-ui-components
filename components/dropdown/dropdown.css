@@ -1,0 +1,178 @@
+/* Dropdown menu
+ * A <details> disclosure: opens with Enter/Space, works without script.
+ * dropdown.js closes it on Escape (returning focus) and on outside click,
+ * and keeps only one dropdown open at a time. --end aligns the menu right.
+ */
+.ui-dropdown-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+  min-height: 15rem;
+}
+
+.ui-dropdown {
+  position: relative;
+  display: inline-block;
+  font-family: var(--ui-font);
+}
+
+.ui-dropdown__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--ui-space-3) 0 var(--ui-space-4);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ui-dropdown__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.ui-dropdown__toggle:hover {
+  background: var(--ui-surface-2);
+}
+
+.ui-dropdown__toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-dropdown__toggle--avatar {
+  padding: 0.25rem var(--ui-space-2) 0.25rem 0.25rem;
+  border-radius: var(--ui-radius-full);
+}
+
+.ui-dropdown__avatar {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ui-accent), var(--ui-info));
+  color: #fff;
+  font-size: var(--ui-text-xs);
+  font-weight: 700;
+}
+
+.ui-dropdown__caret {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--ui-duration) var(--ui-ease);
+}
+
+.ui-dropdown[open] .ui-dropdown__caret {
+  transform: rotate(180deg);
+}
+
+.ui-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 12rem;
+  padding: var(--ui-space-1);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-lg);
+  animation: ui-dropdown-in var(--ui-duration) var(--ui-ease);
+}
+
+.ui-dropdown--end .ui-dropdown__menu {
+  right: 0;
+  left: auto;
+}
+
+.ui-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  width: 100%;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: none;
+  color: var(--ui-text);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ui-dropdown__item svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: var(--ui-text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-dropdown__item:hover,
+.ui-dropdown__item:focus-visible {
+  outline: none;
+  background: var(--ui-surface-2);
+}
+
+.ui-dropdown__item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ui-accent);
+}
+
+.ui-dropdown__item--danger,
+.ui-dropdown__item--danger svg {
+  color: var(--ui-danger);
+  stroke: var(--ui-danger);
+}
+
+.ui-dropdown__item--danger:hover {
+  background: var(--ui-danger-soft);
+}
+
+.ui-dropdown__label {
+  margin: 0;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-dropdown__label strong {
+  color: var(--ui-text);
+}
+
+.ui-dropdown__divider {
+  height: 1px;
+  margin: var(--ui-space-1) 0;
+  border: 0;
+  background: var(--ui-border);
+}
+
+@keyframes ui-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-dropdown__menu {
+    animation: none;
+  }
+}
