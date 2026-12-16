@@ -1,0 +1,105 @@
+/* Timeline
+ * An ordered list, newest first. Use <time datetime> for machine-readable dates.
+ * Marker tones: --success, --info, --warning, --danger (default neutral).
+ */
+.ui-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+}
+
+.ui-timeline__item {
+  --_tone: var(--ui-text-muted);
+  --_soft: var(--ui-surface-2);
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--ui-space-4);
+  padding-bottom: var(--ui-space-5);
+}
+
+.ui-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+/* Connecting line */
+.ui-timeline__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 2.5rem;
+  bottom: 0.25rem;
+  left: calc(1.125rem - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ui-border);
+}
+
+.ui-timeline__item--success {
+  --_tone: var(--ui-success);
+  --_soft: var(--ui-success-soft);
+}
+
+.ui-timeline__item--info {
+  --_tone: var(--ui-info);
+  --_soft: var(--ui-info-soft);
+}
+
+.ui-timeline__item--warning {
+  --_tone: var(--ui-warning);
+  --_soft: var(--ui-warning-soft);
+}
+
+.ui-timeline__item--danger {
+  --_tone: var(--ui-danger);
+  --_soft: var(--ui-danger-soft);
+}
+
+.ui-timeline__marker {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid color-mix(in srgb, var(--_tone) 30%, transparent);
+  border-radius: 50%;
+  background: var(--_soft);
+  color: var(--_tone);
+}
+
+.ui-timeline__marker svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-timeline__body {
+  padding-top: 0.3rem;
+}
+
+.ui-timeline__body p {
+  margin: 0;
+}
+
+.ui-timeline__title {
+  font-size: var(--ui-text-sm);
+  font-weight: 700;
+}
+
+.ui-timeline__text {
+  margin-top: 0.15rem;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-sm);
+}
+
+.ui-timeline__time {
+  display: inline-block;
+  margin-top: var(--ui-space-1);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+  font-variant-numeric: tabular-nums;
+}
