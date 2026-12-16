@@ -1,0 +1,139 @@
+/* Spinners
+ * Wrap each loader in role="status" with screen-reader text so the
+ * loading state is announced. Sizes: --sm, --lg. --track adds a faint ring.
+ */
+.ui-spinner-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-6);
+}
+
+.ui-spinner {
+  --_size: 1.75rem;
+  display: inline-block;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  border: calc(var(--_size) / 8) solid transparent;
+  border-top-color: var(--ui-accent);
+  border-right-color: var(--ui-accent);
+  border-radius: 50%;
+  animation: ui-spin 0.75s linear infinite;
+}
+
+.ui-spinner--sm {
+  --_size: 1rem;
+}
+
+.ui-spinner--lg {
+  --_size: 2.75rem;
+}
+
+.ui-spinner--track {
+  border-color: var(--ui-surface-3);
+  border-top-color: var(--ui-accent);
+}
+
+/* Bouncing dots */
+.ui-spinner-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.ui-spinner-dots > span:not(.ui-sr-only) {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ui-accent);
+  animation: ui-dot 1s ease-in-out infinite;
+}
+
+.ui-spinner-dots > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ui-spinner-dots > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Equaliser bars */
+.ui-spinner-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.75rem;
+}
+
+.ui-spinner-bars > span:not(.ui-sr-only) {
+  width: 0.3rem;
+  height: 100%;
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-accent);
+  animation: ui-bar 0.9s ease-in-out infinite;
+}
+
+.ui-spinner-bars > span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.ui-spinner-bars > span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.ui-spinner-bars > span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+/* Spinner next to text */
+.ui-spinner-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  color: var(--ui-text-muted);
+  font: 500 var(--ui-text-sm) / 1.4 var(--ui-font);
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ui-dot {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.55);
+    opacity: 0.45;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ui-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Keep a hint of movement so the state still reads as "busy", just much calmer. */
+@media (prefers-reduced-motion: reduce) {
+  .ui-spinner {
+    animation-duration: 2.4s;
+  }
+
+  .ui-spinner-dots > span:not(.ui-sr-only),
+  .ui-spinner-bars > span:not(.ui-sr-only) {
+    animation: none;
+    opacity: 0.7;
+  }
+}

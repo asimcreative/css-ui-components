@@ -1,0 +1,96 @@
+/* Skeleton loaders
+ * Put aria-busy="true" on the region that is loading, hide the shapes
+ * from assistive tech and keep one role="status" message instead.
+ */
+.ui-skeleton-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--ui-space-5);
+  align-items: start;
+}
+
+.ui-skeleton {
+  --_base: var(--ui-surface-3);
+  --_shine: color-mix(in srgb, var(--ui-surface-3) 40%, var(--ui-surface));
+  height: 0.8rem;
+  border-radius: var(--ui-radius-sm);
+  background: linear-gradient(100deg, var(--_base) 40%, var(--_shine) 50%, var(--_base) 60%) 0 0 / 300% 100%;
+  animation: ui-shimmer 1.6s linear infinite;
+}
+
+.ui-skeleton--media {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--ui-radius);
+}
+
+.ui-skeleton--title {
+  width: 70%;
+  height: 1.15rem;
+}
+
+.ui-skeleton--text {
+  width: 100%;
+}
+
+.ui-skeleton--short {
+  width: 55%;
+}
+
+.ui-skeleton--avatar {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+
+.ui-skeleton-card {
+  display: grid;
+  gap: var(--ui-space-3);
+  padding: var(--ui-space-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+}
+
+.ui-skeleton-card .ui-skeleton--title {
+  margin-top: var(--ui-space-2);
+}
+
+.ui-skeleton-list {
+  display: grid;
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+}
+
+.ui-skeleton-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+.ui-skeleton-lines {
+  display: grid;
+  flex: 1;
+  gap: var(--ui-space-2);
+}
+
+@keyframes ui-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton {
+    animation: none;
+    background: var(--_base);
+  }
+}
