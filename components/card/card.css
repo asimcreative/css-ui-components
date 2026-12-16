@@ -1,0 +1,211 @@
+/* Cards
+ * .ui-card            media on top, body, footer
+ * .ui-card--link      the title link stretches over the whole card
+ * .ui-card--horizontal media beside the body (stacks in narrow containers)
+ */
+.ui-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--ui-space-5);
+}
+
+.ui-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  box-shadow: var(--ui-shadow-sm);
+  transition: transform var(--ui-duration-slow) var(--ui-ease),
+    box-shadow var(--ui-duration-slow) var(--ui-ease),
+    border-color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ui-surface-2);
+}
+
+.ui-card__media svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-card__media--dunes {
+  background: linear-gradient(#ffd6a5, #ffb4a2);
+}
+
+.ui-card__media--waves {
+  background: #1d3b6f;
+}
+
+.ui-card__media--leaf {
+  background: #d9f2e3;
+}
+
+.ui-card__chip {
+  position: absolute;
+  top: var(--ui-space-3);
+  left: var(--ui-space-3);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--ui-radius-full);
+  background: rgb(255 255 255 / 0.9);
+  color: #3b2516;
+  font-size: var(--ui-text-xs);
+  font-weight: 700;
+}
+
+.ui-card__body {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-4) var(--ui-space-5);
+}
+
+.ui-card__title {
+  margin: 0;
+  font-size: var(--ui-text-lg);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.ui-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ui-card__text {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-sm);
+  line-height: 1.6;
+}
+
+.ui-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+  padding: var(--ui-space-3) var(--ui-space-5);
+  border-top: 1px solid var(--ui-border);
+}
+
+.ui-card__meta {
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-card__action {
+  color: var(--ui-accent);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.ui-card__action:focus-visible,
+.ui-card__title a:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.ui-card__arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--ui-duration) var(--ui-ease);
+}
+
+.ui-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  margin-top: var(--ui-space-1);
+}
+
+.ui-card__tags span {
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-surface-2);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+  font-weight: 600;
+}
+
+/* Whole-card link: the ::after of the one real link covers the card. */
+.ui-card--link .ui-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ui-card--link:hover,
+.ui-card--link:focus-within {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--ui-border));
+  box-shadow: var(--ui-shadow-lg);
+  transform: translateY(-4px);
+}
+
+.ui-card--link:hover .ui-card__arrow,
+.ui-card--link:focus-within .ui-card__arrow {
+  transform: translateX(4px);
+}
+
+/* Move the focus ring from the title to the whole card where :has() works. */
+@supports selector(:has(a)) {
+  .ui-card--link .ui-card__title a:focus-visible {
+    outline: none;
+  }
+
+  .ui-card--link:has(a:focus-visible) {
+    outline: 2px solid var(--ui-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Horizontal layout, switches by the card's own width. */
+.ui-card--horizontal {
+  container-type: inline-size;
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.ui-card--horizontal .ui-card__media {
+  flex: 0 0 34%;
+  max-width: 12rem;
+  aspect-ratio: auto;
+}
+
+.ui-card--horizontal .ui-card__media svg {
+  object-fit: cover;
+}
+
+@container (max-width: 26rem) {
+  .ui-card--horizontal .ui-card__body {
+    padding: var(--ui-space-3) var(--ui-space-4);
+  }
+}
+
+@media (max-width: 30rem) {
+  .ui-card--horizontal {
+    flex-direction: column;
+  }
+
+  .ui-card--horizontal .ui-card__media {
+    max-width: none;
+    aspect-ratio: 16 / 7;
+  }
+}
