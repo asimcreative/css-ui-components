@@ -1,0 +1,120 @@
+/* Alerts
+ * Tones: --info, --success, --warning, --danger. Add --solid for a filled look.
+ * Static alerts need no role. If an alert is injected after an action,
+ * give it role="alert" (urgent) or role="status" (polite) so it is announced.
+ */
+.ui-alert-stack {
+  display: grid;
+  gap: var(--ui-space-3);
+}
+
+.ui-alert {
+  --_tone: var(--ui-info);
+  --_soft: var(--ui-info-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-3);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border: 1px solid color-mix(in srgb, var(--_tone) 35%, transparent);
+  border-left-width: 4px;
+  border-left-color: var(--_tone);
+  border-radius: var(--ui-radius);
+  background: var(--_soft);
+  color: var(--ui-text);
+  font: var(--ui-text-sm) / 1.55 var(--ui-font);
+}
+
+.ui-alert--info {
+  --_tone: var(--ui-info);
+  --_soft: var(--ui-info-soft);
+}
+
+.ui-alert--success {
+  --_tone: var(--ui-success);
+  --_soft: var(--ui-success-soft);
+}
+
+.ui-alert--warning {
+  --_tone: var(--ui-warning);
+  --_soft: var(--ui-warning-soft);
+}
+
+.ui-alert--danger {
+  --_tone: var(--ui-danger);
+  --_soft: var(--ui-danger-soft);
+}
+
+.ui-alert__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: var(--_tone);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-alert__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-alert__content p {
+  margin: 0;
+}
+
+.ui-alert__title {
+  font-weight: 700;
+}
+
+.ui-alert a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 0.15em;
+}
+
+.ui-alert__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: -0.2rem -0.4rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ui-alert__close:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.ui-alert__close:focus-visible,
+.ui-alert a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.ui-alert__close svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.ui-alert--solid {
+  border-color: var(--_tone);
+  background: var(--_tone);
+  color: var(--ui-on-status);
+}
+
+.ui-alert--solid .ui-alert__icon {
+  stroke: currentColor;
+}

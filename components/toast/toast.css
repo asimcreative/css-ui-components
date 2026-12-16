@@ -1,0 +1,197 @@
+/* Toasts
+ * One live region holds the stack (bottom right, bottom centre on phones).
+ * Tones: --success, --info, --warning, --danger.
+ */
+.ui-toast-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-3);
+}
+
+.ui-toast-trigger {
+  min-height: 2.5rem;
+  padding: 0 var(--ui-space-4);
+  border: 1px solid var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+  cursor: pointer;
+}
+
+.ui-toast-trigger:hover {
+  background: var(--ui-surface-2);
+}
+
+.ui-toast-trigger:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-toast-region {
+  position: fixed;
+  right: var(--ui-space-5);
+  bottom: var(--ui-space-5);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--ui-space-3);
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.ui-toast {
+  --_tone: var(--ui-info);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ui-space-3);
+  width: 100%;
+  padding: var(--ui-space-3) var(--ui-space-3) var(--ui-space-3) var(--ui-space-4);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font: var(--ui-text-sm) / 1.5 var(--ui-font);
+  box-shadow: var(--ui-shadow-lg);
+  pointer-events: auto;
+  animation: ui-toast-in var(--ui-duration-slow) var(--ui-ease);
+}
+
+.ui-toast--success {
+  --_tone: var(--ui-success);
+}
+
+.ui-toast--warning {
+  --_tone: var(--ui-warning);
+}
+
+.ui-toast--danger {
+  --_tone: var(--ui-danger);
+}
+
+.ui-toast__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  fill: none;
+  stroke: var(--_tone);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ui-toast__body p {
+  margin: 0;
+}
+
+.ui-toast__title {
+  font-weight: 700;
+}
+
+.ui-toast__message {
+  color: var(--ui-text-muted);
+}
+
+.ui-toast__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ui-radius-sm);
+  background: transparent;
+  color: var(--ui-text-muted);
+  cursor: pointer;
+}
+
+.ui-toast__close:hover {
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+}
+
+.ui-toast__close:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-toast__close svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* Thin bar that shows the time left before auto-dismiss. */
+.ui-toast__timer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--_tone);
+  transform-origin: left;
+  animation: ui-toast-timer var(--ui-toast-life, 5s) linear forwards;
+}
+
+.ui-toast {
+  position: relative;
+  overflow: hidden;
+}
+
+.ui-toast:hover .ui-toast__timer,
+.ui-toast:focus-within .ui-toast__timer {
+  animation-play-state: paused;
+}
+
+.ui-toast.is-leaving {
+  animation: ui-toast-out var(--ui-duration) var(--ui-ease) forwards;
+}
+
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes ui-toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes ui-toast-timer {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 30rem) {
+  .ui-toast-region {
+    right: 50%;
+    bottom: var(--ui-space-3);
+    transform: translateX(50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast,
+  .ui-toast.is-leaving {
+    animation: none;
+  }
+
+  /* The bar still runs (it drives auto-dismiss) but is not drawn. */
+  .ui-toast__timer {
+    opacity: 0;
+  }
+}
