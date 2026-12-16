@@ -1,0 +1,18 @@
+<div class="ui-range-demo">
+  <div class="ui-range" data-ui-range>
+    <div class="ui-range__head">
+      <label for="ui-range-budget">Monthly budget</label>
+      <output for="ui-range-budget" data-ui-range-output data-prefix="Rs " data-suffix="k">Rs 60k</output>
+    </div>
+    <input class="ui-range__input" id="ui-range-budget" type="range" min="10" max="200" step="10" value="60">
+    <div class="ui-range__scale" aria-hidden="true"><span>Rs 10k</span><span>Rs 200k</span></div>
+  </div>
+
+  <div class="ui-range ui-range--success" data-ui-range>
+    <div class="ui-range__head">
+      <label for="ui-range-volume">Volume</label>
+      <output for="ui-range-volume" data-ui-range-output data-suffix="%">35%</output>
+    </div>
+    <input class="ui-range__input" id="ui-range-volume" type="range" min="0" max="100" value="35">
+  </div>
+</div>

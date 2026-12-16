@@ -1,0 +1,115 @@
+/* Range slider
+ * A native <input type="range">: arrows, Page Up/Down, Home/End all work.
+ * range-slider.js sets --_fill (0-100%) for the filled track and updates the <output>.
+ * Without script the slider still works; the track simply is not filled in Chromium.
+ */
+.ui-range-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--ui-space-6);
+}
+
+.ui-range {
+  --_tone: var(--ui-accent);
+  display: grid;
+  gap: var(--ui-space-2);
+  font-family: var(--ui-font);
+}
+
+.ui-range--success {
+  --_tone: var(--ui-success);
+}
+
+.ui-range__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+  color: var(--ui-text);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+}
+
+.ui-range__head output {
+  min-width: 4ch;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface-2);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ui-range__input {
+  --_fill: 0%;
+  --_track: 0.4rem;
+  --_thumb: 1.25rem;
+  width: 100%;
+  height: var(--_thumb);
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.ui-range__input::-webkit-slider-runnable-track {
+  height: var(--_track);
+  border-radius: var(--ui-radius-full);
+  background: linear-gradient(var(--_tone), var(--_tone)) 0 / var(--_fill) 100% no-repeat, var(--ui-surface-3);
+}
+
+.ui-range__input::-moz-range-track {
+  height: var(--_track);
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-surface-3);
+}
+
+.ui-range__input::-moz-range-progress {
+  height: var(--_track);
+  border-radius: var(--ui-radius-full);
+  background: var(--_tone);
+}
+
+.ui-range__input::-webkit-slider-thumb {
+  width: var(--_thumb);
+  height: var(--_thumb);
+  margin-top: calc((var(--_track) - var(--_thumb)) / 2);
+  border: 3px solid var(--_tone);
+  border-radius: 50%;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
+  appearance: none;
+  transition: transform var(--ui-duration) var(--ui-ease);
+}
+
+.ui-range__input::-moz-range-thumb {
+  width: var(--_thumb);
+  height: var(--_thumb);
+  box-sizing: border-box;
+  border: 3px solid var(--_tone);
+  border-radius: 50%;
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.ui-range__input:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.ui-range__input:focus-visible {
+  outline: none;
+}
+
+.ui-range__input:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-range__input:focus-visible::-moz-range-thumb {
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-range__scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-xs);
+}
