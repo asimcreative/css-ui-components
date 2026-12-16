@@ -1,0 +1,177 @@
+/* Button
+ * Variants: --primary, --secondary, --outline, --ghost, --danger, --link
+ * Sizes: --sm, --lg   Shapes: --pill, --icon (square, needs aria-label)
+ * Loading: aria-busy="true" shows a spinner and keeps the label for screen readers.
+ */
+.ui-btn-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+.ui-btn-demo + .ui-btn-demo {
+  margin-top: var(--ui-space-4);
+}
+
+.ui-btn {
+  --_bg: var(--ui-surface-2);
+  --_fg: var(--ui-text);
+  --_border: transparent;
+  --_bg-hover: var(--ui-surface-3);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--ui-space-4);
+  border: 1px solid var(--_border);
+  border-radius: var(--ui-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--ui-duration) var(--ui-ease),
+    border-color var(--ui-duration) var(--ui-ease),
+    transform var(--ui-duration) var(--ui-ease),
+    box-shadow var(--ui-duration) var(--ui-ease);
+}
+
+.ui-btn:hover {
+  background: var(--_bg-hover);
+}
+
+.ui-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ui-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-btn--primary {
+  --_bg: var(--ui-accent);
+  --_fg: var(--ui-on-accent);
+  --_bg-hover: var(--ui-accent-hover);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.ui-btn--secondary {
+  --_bg: var(--ui-accent-soft);
+  --_fg: var(--ui-accent);
+  --_bg-hover: color-mix(in srgb, var(--ui-accent-soft) 70%, var(--ui-accent) 15%);
+}
+
+.ui-btn--outline {
+  --_bg: var(--ui-surface);
+  --_border: var(--ui-border-strong);
+  --_bg-hover: var(--ui-surface-2);
+}
+
+.ui-btn--ghost {
+  --_bg: transparent;
+  --_bg-hover: var(--ui-surface-2);
+}
+
+.ui-btn--danger {
+  --_bg: var(--ui-danger);
+  --_fg: var(--ui-on-status);
+  --_bg-hover: color-mix(in srgb, var(--ui-danger) 88%, black);
+}
+
+.ui-btn--link {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_fg: var(--ui-accent);
+  padding-inline: var(--ui-space-1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ui-btn--sm {
+  min-height: 2rem;
+  padding: 0 var(--ui-space-3);
+  border-radius: var(--ui-radius-sm);
+  font-size: var(--ui-text-xs);
+}
+
+.ui-btn--lg {
+  min-height: 3rem;
+  padding: 0 var(--ui-space-5);
+  font-size: var(--ui-text-md);
+}
+
+.ui-btn--pill {
+  border-radius: var(--ui-radius-full);
+}
+
+.ui-btn--icon {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.ui-btn__icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-btn:disabled,
+.ui-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.ui-btn:disabled:hover {
+  background: var(--_bg);
+}
+
+/* Loading state */
+.ui-btn[aria-busy="true"] {
+  color: transparent;
+  opacity: 1;
+  cursor: progress;
+}
+
+.ui-btn[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: auto;
+  border: 2px solid var(--_fg);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-btn-spin 0.7s linear infinite;
+}
+
+@keyframes ui-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn[aria-busy="true"]::after {
+    animation-duration: 2.4s;
+  }
+}
+
+@media (forced-colors: active) {
+  .ui-btn {
+    border-color: ButtonText;
+  }
+}
