@@ -1,0 +1,45 @@
+<div class="ui-progress-demo">
+  <div class="ui-progress">
+    <div class="ui-progress__head">
+      <label for="ui-progress-upload">Uploading report.pdf</label>
+      <span aria-hidden="true">68%</span>
+    </div>
+    <progress id="ui-progress-upload" class="ui-progress__bar" max="100" value="68">68%</progress>
+  </div>
+
+  <div class="ui-progress ui-progress--success">
+    <div class="ui-progress__head">
+      <label for="ui-progress-profile">Profile complete</label>
+      <span aria-hidden="true">4 of 5 steps</span>
+    </div>
+    <progress id="ui-progress-profile" class="ui-progress__bar" max="5" value="4">4 of 5</progress>
+  </div>
+
+  <div class="ui-progress ui-progress--striped">
+    <div class="ui-progress__head">
+      <label for="ui-progress-backup">Backing up database</label>
+      <span aria-hidden="true">Working</span>
+    </div>
+    <!-- No value attribute = indeterminate: screen readers say "busy". -->
+    <progress id="ui-progress-backup" class="ui-progress__bar"></progress>
+  </div>
+
+  <div class="ui-progress-rings">
+    <!-- Each ring is drawn by CSS from --value; a native <progress> carries the value for assistive tech. -->
+    <div class="ui-ring" style="--value: 72">
+      <progress class="ui-sr-only" id="ui-ring-storage" max="100" value="72">72%</progress>
+      <span class="ui-ring__value" aria-hidden="true">72%</span>
+      <label class="ui-ring__label" for="ui-ring-storage">Storage</label>
+    </div>
+    <div class="ui-ring ui-ring--warning" style="--value: 91">
+      <progress class="ui-sr-only" id="ui-ring-quota" max="100" value="91">91%</progress>
+      <span class="ui-ring__value" aria-hidden="true">91%</span>
+      <label class="ui-ring__label" for="ui-ring-quota">API quota</label>
+    </div>
+    <div class="ui-ring ui-ring--sm" style="--value: 35">
+      <progress class="ui-sr-only" id="ui-ring-course" max="100" value="35">35%</progress>
+      <span class="ui-ring__value" aria-hidden="true">35%</span>
+      <label class="ui-ring__label" for="ui-ring-course">Course</label>
+    </div>
+  </div>
+</div>
