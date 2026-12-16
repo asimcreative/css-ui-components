@@ -1,0 +1,96 @@
+/* Breadcrumb
+ * <nav aria-label> + <ol>. Separators come from CSS with empty alt text,
+ * so screen readers do not read "slash". Mark the last link aria-current="page".
+ */
+.ui-breadcrumb {
+  font: var(--ui-text-sm) / 1.4 var(--ui-font);
+}
+
+.ui-breadcrumb + .ui-breadcrumb {
+  margin-top: var(--ui-space-5);
+}
+
+.ui-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ui-breadcrumb li + li::before {
+  content: "" / "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 var(--ui-space-3);
+  border-top: 1.5px solid var(--ui-text-muted);
+  border-right: 1.5px solid var(--ui-text-muted);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+.ui-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  padding: 0.15rem 0.3rem;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-text-muted);
+  text-decoration: none;
+}
+
+.ui-breadcrumb a:hover {
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.ui-breadcrumb a:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+.ui-breadcrumb a[aria-current="page"] {
+  color: var(--ui-text);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ui-breadcrumb svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Pill variant */
+.ui-breadcrumb--pill ol {
+  display: inline-flex;
+  padding: 0.25rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-full);
+  background: var(--ui-surface);
+}
+
+.ui-breadcrumb--pill li + li::before {
+  margin: 0 var(--ui-space-2);
+}
+
+.ui-breadcrumb--pill a {
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--ui-radius-full);
+}
+
+.ui-breadcrumb--pill a[aria-current="page"] {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}

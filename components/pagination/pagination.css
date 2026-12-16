@@ -1,0 +1,106 @@
+/* Pagination
+ * Mark the current page with aria-current="page". A disabled step is an <a>
+ * without href plus aria-disabled="true", so it stays in the reading order.
+ */
+.ui-pagination {
+  font: 600 var(--ui-text-sm) / 1 var(--ui-font);
+}
+
+.ui-pagination + .ui-pagination {
+  margin-top: var(--ui-space-5);
+}
+
+.ui-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-1);
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 var(--ui-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  color: var(--ui-text);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-pagination a[href]:hover {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-2);
+}
+
+.ui-pagination a:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-pagination a[aria-current="page"] {
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.ui-pagination .ui-pagination__step {
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.ui-pagination__step[aria-disabled="true"] {
+  color: var(--ui-text-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ui-pagination svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ui-pagination__gap {
+  padding: 0 var(--ui-space-2);
+  color: var(--ui-text-muted);
+}
+
+/* Compact: previous / status / next */
+.ui-pagination--compact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+}
+
+.ui-pagination--compact .ui-pagination__step {
+  padding: 0;
+}
+
+.ui-pagination__status {
+  margin: 0;
+  color: var(--ui-text-muted);
+  font-weight: 500;
+}
+
+.ui-pagination__status strong {
+  color: var(--ui-text);
+}
+
+@media (max-width: 30rem) {
+  .ui-pagination ul li:not(:first-child, :last-child):not(:has([aria-current])) {
+    display: none;
+  }
+}

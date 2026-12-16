@@ -1,0 +1,221 @@
+/* Responsive navbar
+ * Collapses by its own width (container query), not the viewport, so it
+ * also works inside sidebars, previews and narrow layouts.
+ * Without script the links simply wrap below the brand. navbar.js turns on
+ * the menu button and keeps aria-expanded in sync.
+ */
+.ui-navbar {
+  container: ui-navbar / inline-size;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.ui-navbar__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-3) var(--ui-space-5);
+  padding: var(--ui-space-3) var(--ui-space-4);
+}
+
+.ui-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  margin-right: auto;
+  color: var(--ui-text);
+  font-size: var(--ui-text-lg);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.ui-navbar__brand svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: var(--ui-accent-soft);
+  stroke: var(--ui-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.ui-navbar__menu {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-3);
+}
+
+.ui-navbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-navbar__links a,
+.ui-navbar__link {
+  display: block;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--ui-duration) var(--ui-ease), background-color var(--ui-duration) var(--ui-ease);
+}
+
+.ui-navbar__links a:hover,
+.ui-navbar__link:hover {
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+}
+
+.ui-navbar__links a[aria-current="page"] {
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+.ui-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+}
+
+.ui-navbar__cta {
+  padding: var(--ui-space-2) var(--ui-space-4);
+  border-radius: var(--ui-radius);
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  font-size: var(--ui-text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ui-navbar__cta:hover {
+  background: var(--ui-accent-hover);
+}
+
+.ui-navbar a:focus-visible,
+.ui-navbar__toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus-ring);
+}
+
+.ui-navbar__toggle {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+/* Three-line icon that turns into a cross. */
+.ui-navbar__burger,
+.ui-navbar__burger::before,
+.ui-navbar__burger::after {
+  display: block;
+  width: 1.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--ui-duration) var(--ui-ease), background-color var(--ui-duration);
+}
+
+.ui-navbar__burger {
+  position: relative;
+}
+
+.ui-navbar__burger::before,
+.ui-navbar__burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.ui-navbar__burger::before {
+  transform: translateY(-6px);
+}
+
+.ui-navbar__burger::after {
+  transform: translateY(6px);
+}
+
+.ui-navbar__toggle[aria-expanded="true"] .ui-navbar__burger {
+  background: transparent;
+}
+
+.ui-navbar__toggle[aria-expanded="true"] .ui-navbar__burger::before {
+  transform: rotate(45deg);
+}
+
+.ui-navbar__toggle[aria-expanded="true"] .ui-navbar__burger::after {
+  transform: rotate(-45deg);
+}
+
+/* Narrow: links stack under the bar. The toggle appears only once navbar.js has run. */
+@container ui-navbar (max-width: 44rem) {
+  .ui-navbar__menu {
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: var(--ui-space-2);
+    border-top: 1px solid var(--ui-border);
+  }
+
+  .ui-navbar__links {
+    flex-direction: column;
+  }
+
+  .ui-navbar__links a,
+  .ui-navbar__link {
+    padding: var(--ui-space-3);
+  }
+
+  .ui-navbar__actions {
+    padding-bottom: var(--ui-space-1);
+  }
+
+  .ui-navbar__actions > * {
+    flex: 1;
+    text-align: center;
+  }
+
+  .ui-navbar.is-enhanced .ui-navbar__toggle {
+    display: grid;
+  }
+
+  .ui-navbar.is-enhanced .ui-navbar__toggle[aria-expanded="false"] + .ui-navbar__menu {
+    display: none;
+  }
+
+  .ui-navbar.is-enhanced .ui-navbar__toggle[aria-expanded="true"] + .ui-navbar__menu {
+    animation: ui-navbar-drop var(--ui-duration-slow) var(--ui-ease);
+  }
+}
+
+@keyframes ui-navbar-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-navbar.is-enhanced .ui-navbar__toggle[aria-expanded="true"] + .ui-navbar__menu {
+    animation: none;
+  }
+}
