@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CSS UI Components: {{count}} copy-paste components in plain HTML and CSS</title>
+  <title>Copy-Paste CSS UI Components: {{count}} in plain HTML and CSS</title>
   <meta name="description" content="{{count}} accessible UI components in plain HTML and modern CSS: buttons, cards, modals, tabs, forms and more. Light and dark themes, no framework.">
   <link rel="canonical" href="https://asimcreative.github.io/css-ui-components/">
   <meta name="author" content="Muhammad Asim Saleem">
@@ -11,12 +11,93 @@
   <meta name="theme-color" content="#4f46e5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CSS UI Components">
-  <meta property="og:title" content="CSS UI Components: {{count}} copy-paste components in plain HTML and CSS">
+  <meta property="og:title" content="Copy-Paste CSS UI Components: {{count}} in plain HTML and CSS">
   <meta property="og:description" content="Accessible, themable UI components with light and dark modes. No framework, no dependencies. Preview live and copy the HTML and CSS.">
   <meta property="og:url" content="https://asimcreative.github.io/css-ui-components/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://raw.githubusercontent.com/asimcreative/css-ui-components/main/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="The CSS UI Components gallery with a component filter and live button and dropdown previews">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/asimcreative/css-ui-components/main/docs/screenshot.png">
   <meta name="twitter:title" content="CSS UI Components">
   <meta name="twitter:description" content="{{count}} accessible, themable UI components in plain HTML and modern CSS.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "CSS UI Components",
+        "url": "https://asimcreative.github.io/css-ui-components/",
+        "description": "{{count}} accessible, copy-paste UI components in plain HTML and modern CSS with light and dark themes and no framework.",
+        "codeRepository": "https://github.com/asimcreative/css-ui-components",
+        "programmingLanguage": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "image": "https://raw.githubusercontent.com/asimcreative/css-ui-components/main/docs/screenshot.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": [
+            "https://github.com/asimcreative",
+            "https://www.linkedin.com/in/asimcreative/"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these UI components free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. They are MIT licensed, so you can use them in personal and commercial projects."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need Tailwind, Bootstrap or any framework?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each component is plain HTML and modern CSS that reads from shared CSS variables in tokens.css. A few use a small vanilla JavaScript file only where behaviour needs it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use them with Laravel Blade, WordPress, React or Vue?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The components are plain HTML snippets and stylesheets, so you can paste them into static sites, Blade views, WordPress themes or React and Vue templates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I change the colours or use dark mode?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every colour, radius, shadow and duration is a custom property in tokens.css. The page follows the system theme through light-dark(), and data-theme=\"dark\" or data-theme=\"light\" forces one on the page or any section."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the components accessible?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They use native elements first, visible focus rings, labelled controls and WCAG AA colour contrast in both themes, and animations respect prefers-reduced-motion."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="gallery/icon.svg" type="image/svg+xml">
   <script>
     // Apply a saved theme before first paint to avoid a flash.
@@ -119,6 +200,34 @@
         <p class="g-empty" data-filter-empty hidden>No component matches that filter. Try another word.</p>
       </div>
     </div>
+
+    <section class="g-about" aria-labelledby="g-about-title">
+      <h2 id="g-about-title">About this collection</h2>
+      <p>CSS UI Components is a free, open-source library of {{count}} copy-paste UI components in plain HTML and modern CSS for developers who want accessible, themable building blocks without a framework. Every component is a small HTML snippet plus one stylesheet that reads from shared design tokens. Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.</p>
+      <h2 id="g-faq-title">Frequently asked questions</h2>
+      <div class="g-faq">
+        <div class="g-faq__item">
+          <h3>Are these UI components free to use?</h3>
+          <p>Yes. They are MIT licensed, so you can use them in personal and commercial projects.</p>
+        </div>
+        <div class="g-faq__item">
+          <h3>Do I need Tailwind, Bootstrap or any framework?</h3>
+          <p>No. Each component is plain HTML and modern CSS that reads from shared CSS variables in <code>tokens.css</code>. A few use a small vanilla JavaScript file only where behaviour needs it.</p>
+        </div>
+        <div class="g-faq__item">
+          <h3>Can I use them with Laravel Blade, WordPress, React or Vue?</h3>
+          <p>Yes. The components are plain HTML snippets and stylesheets, so you can paste them into static sites, Blade views, WordPress themes or React and Vue templates.</p>
+        </div>
+        <div class="g-faq__item">
+          <h3>How do I change the colours or use dark mode?</h3>
+          <p>Every colour, radius, shadow and duration is a custom property in <code>tokens.css</code>. The page follows the system theme through <code>light-dark()</code>, and <code>data-theme="dark"</code> or <code>data-theme="light"</code> forces one on the page or any section.</p>
+        </div>
+        <div class="g-faq__item">
+          <h3>Are the components accessible?</h3>
+          <p>They use native elements first, visible focus rings, labelled controls and WCAG AA colour contrast in both themes, and animations respect <code>prefers-reduced-motion</code>.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="g-footer">
