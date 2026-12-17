@@ -1,6 +1,6 @@
-# CSS UI Components
+# CSS UI Components: 30 copy-paste UI components in plain HTML and CSS
 
-**Thirty copy-paste UI components in plain HTML and modern CSS.** Buttons, cards, modals, tabs, toasts, form controls, navigation and more, themable with CSS variables, light and dark, accessible by default, with no framework and no dependencies.
+CSS UI Components is a free, open-source library of thirty copy-paste UI components in plain HTML and modern CSS for developers who want accessible, themable building blocks without a framework: buttons, cards, modals, tabs, toasts, form controls, navigation and more, with light and dark themes and no dependencies. Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5.svg)](LICENSE)
 ![Components](https://img.shields.io/badge/components-30-0369a1.svg)
@@ -9,7 +9,20 @@
 
 **Live demo:** https://asimcreative.github.io/css-ui-components/
 
+**Get the code:** `git clone https://github.com/asimcreative/css-ui-components.git` or copy single components from the gallery.
+
+![The CSS UI Components gallery: hero with 30 components, zero dependencies and two themes, next to sample stat, toast and button components](docs/screenshot.png)
+
 Every component is a small HTML snippet plus one stylesheet. The gallery shows each one live and has **Copy HTML**, **Copy CSS** and (where needed) **Copy JS** buttons, so you can drop a component into any project: static sites, Laravel Blade, WordPress themes, React or Vue templates.
+
+## Features
+
+- Thirty components in seven categories: actions, feedback, overlays, navigation, data display, forms and layout.
+- Copy HTML, Copy CSS and (where needed) Copy JS buttons in the live gallery, with a filter to find components fast.
+- One `tokens.css` file of CSS custom properties for colours, radius, shadows and durations, so you can rebrand everything at once.
+- Light and dark themes through `light-dark()`, forced per page or per section with `data-theme`.
+- Accessible by default: native elements first, visible focus rings, labelled controls and WCAG AA contrast in both themes.
+- No framework, no CDN and no runtime dependencies; class names and ids are prefixed with `ui-` to avoid clashes.
 
 ## Components
 
@@ -106,6 +119,32 @@ npm test        # validates the HTML, checks index.html is up to date, runs the 
 `index.html` is built by `scripts/build.mjs` from `components.json`, the component folders and `gallery/template.html`. Edit the sources, then run `npm run build`.
 
 The tests check that every component has its HTML and CSS, that nothing loads from another site, that ids are unique and references resolve, that icons and images have text alternatives or are hidden, that buttons, links and form controls have names and labels, that only defined tokens are used, that animations respect reduced motion and that the copy buttons give exactly the source files.
+
+## FAQ
+
+### Are these UI components free to use?
+
+Yes. They are MIT licensed, so you can use them in personal and commercial projects.
+
+### Do I need Tailwind, Bootstrap or any framework?
+
+No. Each component is plain HTML and modern CSS that reads from shared CSS variables in `tokens.css`. A few use a small vanilla JavaScript file only where behaviour needs it.
+
+### Can I use them with Laravel Blade, WordPress, React or Vue?
+
+Yes. The components are plain HTML snippets and stylesheets, so you can paste them into static sites, Blade views, WordPress themes or React and Vue templates. In React, rename `class` to `className` as usual.
+
+### How do I change the colours or use dark mode?
+
+Every colour, radius, shadow and duration is a custom property in [`tokens.css`](tokens.css). The page follows the system theme through `light-dark()`, and `data-theme="dark"` or `data-theme="light"` forces one on the page or any section.
+
+### Are the components accessible?
+
+They use native elements first, visible focus rings, labelled controls and WCAG AA colour contrast in both themes, and animations respect `prefers-reduced-motion`. Tabs, toasts, modal and tooltip follow the matching ARIA patterns.
+
+### Which browsers are supported?
+
+The current versions of Chrome, Edge, Firefox and Safari on desktop and mobile. Browsers without `light-dark()` fall back to the light theme.
 
 ## Contributing
 
