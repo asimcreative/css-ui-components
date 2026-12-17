@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5.svg)](LICENSE)
 ![Components](https://img.shields.io/badge/components-30-0369a1.svg)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-15803d.svg)
+[![CI](https://github.com/asimcreative/css-ui-components/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/css-ui-components/actions/workflows/ci.yml)
 
 **Live demo:** https://asimcreative.github.io/css-ui-components/
 
