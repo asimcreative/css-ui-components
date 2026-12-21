@@ -1708,7 +1708,10 @@ document.addEventListener('click', (event) =&gt; {
       return;
     }
     toast.classList.add('is-leaving');
-    toast.addEventListener('animationend', () =&gt; toast.remove(), { once: true });
+    // The timer bar's animationend bubbles up here too, so wait for the toast's own.
+    toast.addEventListener('animationend', (event) =&gt; {
+      if (event.target === toast) toast.remove();
+    });
   }
 
   function uiToast({ title = '', message = '', tone = 'info', duration = 5000 } = {}) {

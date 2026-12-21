@@ -31,7 +31,10 @@
       return;
     }
     toast.classList.add('is-leaving');
-    toast.addEventListener('animationend', () => toast.remove(), { once: true });
+    // The timer bar's animationend bubbles up here too, so wait for the toast's own.
+    toast.addEventListener('animationend', (event) => {
+      if (event.target === toast) toast.remove();
+    });
   }
 
   function uiToast({ title = '', message = '', tone = 'info', duration = 5000 } = {}) {
