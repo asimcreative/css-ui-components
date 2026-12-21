@@ -1,6 +1,6 @@
 {
   "name": "css-ui-components",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Thirty copy-paste UI components in plain HTML and modern CSS: buttons, cards, modals, tabs, forms, navbars and more. Themable with CSS variables, light and dark, accessible, no framework.",
   "private": true,
   "type": "module",

@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 1.0.1 - 2026-12-21
 
 - Toast: a toast that timed out disappeared at once instead of sliding out, because the end of its timer bar was taken for the end of the leaving animation.
 - Modal: selecting text in a field and releasing the mouse outside the box closed the dialog and hid what was typed. The dialog now closes only when the press also starts on the backdrop.
