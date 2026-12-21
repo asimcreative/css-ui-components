@@ -38,3 +38,54 @@ describe('modal', () => {
     assert.equal(dialog.open, true);
   });
 });
+
+describe('toast', () => {
+  class FakeElement {
+    listeners = {};
+    classes = new Set();
+    children = [];
+    dataset = {};
+    removed = false;
+    style = { setProperty() {} };
+    classList = { add: (name) => this.classes.add(name), contains: (name) => this.classes.has(name) };
+    setAttribute() {}
+    append(...nodes) {
+      this.children.push(...nodes);
+    }
+    addEventListener(type, listener) {
+      (this.listeners[type] ??= []).push(listener);
+    }
+    remove() {
+      this.removed = true;
+    }
+  }
+
+  const showToast = () => {
+    const window = { matchMedia: () => ({ matches: false }) };
+    const document = {
+      body: new FakeElement(),
+      addEventListener() {},
+      querySelector: () => null,
+      createElement: () => new FakeElement(),
+      createElementNS: () => new FakeElement(),
+    };
+    vm.runInNewContext(componentFiles('toast').js, { window, document });
+    return window.uiToast({ title: 'Saved' });
+  };
+
+  // Dispatches animationend on a child of the toast (or the toast) and lets it bubble.
+  const endAnimation = (toast, target) => {
+    if (target !== toast) target.listeners.animationend.forEach((listener) => listener({ target }));
+    (toast.listeners.animationend ?? []).forEach((listener) => listener({ target }));
+  };
+
+  test('plays the leaving animation when the time is up', () => {
+    const toast = showToast();
+    const timer = toast.children.at(-1);
+    endAnimation(toast, timer);
+    assert.ok(toast.classes.has('is-leaving'));
+    assert.equal(toast.removed, false, 'removed before the leaving animation ran');
+    endAnimation(toast, toast);
+    assert.equal(toast.removed, true);
+  });
+});
