@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+- Modal: selecting text in a field and releasing the mouse outside the box closed the dialog and hid what was typed. The dialog now closes only when the press also starts on the backdrop.
 - File upload: files dropped on the zone skipped the input's `accept` and `multiple` rules, which only the file picker applies. A dropped file of another type is now listed as "File type not allowed", and an input without `multiple` keeps only the first dropped file.
 
 ## 1.0.0 - 2026-12-16
