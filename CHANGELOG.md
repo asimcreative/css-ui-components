@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+- Range slider: when `min` and `max` are equal the filled track got the invalid value `NaN%`. It is now `0%`.
+
 ## 1.0.1 - 2026-12-21
 
 - Toast: a toast that timed out disappeared at once instead of sliding out, because the end of its timer bar was taken for the end of the leaving animation.
