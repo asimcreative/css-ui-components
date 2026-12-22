@@ -39,6 +39,31 @@ describe('modal', () => {
   });
 });
 
+describe('range slider', () => {
+  const fillFor = ({ min, max, value }) => {
+    const props = {};
+    const input = {
+      min,
+      max,
+      value,
+      style: { setProperty: (name, val) => (props[name] = val) },
+      addEventListener() {},
+    };
+    const range = { querySelector: (selector) => (selector.startsWith('input') ? input : null) };
+    const document = { querySelectorAll: () => [range] };
+    vm.runInNewContext(componentFiles('range-slider').js, { document });
+    return props['--_fill'];
+  };
+
+  test('fills in proportion to the value', () => {
+    assert.equal(fillFor({ min: '0', max: '200', value: '50' }), '25%');
+  });
+
+  test('never writes NaN when min and max are equal', () => {
+    assert.equal(fillFor({ min: '5', max: '5', value: '5' }), '0%');
+  });
+});
+
 describe('toast', () => {
   class FakeElement {
     listeners = {};
