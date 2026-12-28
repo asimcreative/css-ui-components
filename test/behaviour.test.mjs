@@ -114,3 +114,36 @@ describe('toast', () => {
     assert.equal(toast.removed, true);
   });
 });
+
+describe('file upload', () => {
+  const sizeLabel = (size) => {
+    const listeners = {};
+    const input = { accept: '', files: [{ name: 'photo.jpg', size, type: 'image/jpeg' }], addEventListener: (type, fn) => (listeners[type] = fn) };
+    const zone = { addEventListener() {} };
+    let items = [];
+    const list = { replaceChildren: (...nodes) => (items = nodes) };
+    const upload = {
+      dataset: {},
+      classList: { add() {}, remove() {} },
+      querySelector: (selector) => (selector.startsWith('input') ? input : selector === '.ui-upload__zone' ? zone : list),
+    };
+    const document = {
+      querySelectorAll: () => [upload],
+      createElement: () => ({ append(...nodes) { this.children = nodes; } }),
+    };
+    vm.runInNewContext(componentFiles('file-upload').js, { document });
+    listeners.change();
+    return items[0].children[1].textContent;
+  };
+
+  test('shows sizes in B, KB and MB', () => {
+    assert.equal(sizeLabel(512), '512 B');
+    assert.equal(sizeLabel(2048), '2 KB');
+    assert.equal(sizeLabel(3 * 1024 * 1024), '3.0 MB');
+  });
+
+  test('a size just under 1 MB is shown as 1.0 MB, not 1024 KB', () => {
+    assert.equal(sizeLabel(1024 * 1024 - 1), '1.0 MB');
+    assert.equal(sizeLabel(1024 * 1024 - 513), '1023 KB');
+  });
+});
