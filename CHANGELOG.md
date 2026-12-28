@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- File upload: a file just under 1 MB, such as 1,048,575 bytes, was listed as `1024 KB`. It is now `1.0 MB`.
 - Range slider: when `min` and `max` are equal the filled track got the invalid value `NaN%`. It is now `0%`.
 
 ## 1.0.1 - 2026-12-21
